@@ -83,7 +83,7 @@ I directed the work and made the final calls. Claude proposed the design and wro
 
 ## Unfinished, and what I'd do next
 
-**What I'd add first: email alerts for late orders.** The team's main problem is noticing late orders too late, and today someone has to open the app to see them. I'd send one morning email listing orders that are newly lsate or at risk, not one email per order, so people keep reading it. A scheduled BullMQ job would suit this, because it can retry if sending fails.
+**What I'd add first: email alerts for late orders.** The team's main problem is noticing late orders too late, and today someone has to open the app to see them. I'd send one morning email listing orders that are newly late or at risk, not one email per order, so people keep reading it. A scheduled BullMQ job would suit this, because it can retry if sending fails.
 
 **Known gaps**
 
@@ -95,5 +95,5 @@ I directed the work and made the final calls. Claude proposed the design and wro
 * **No way to resolve a duplicate** or fill in a missing hold reason.
 * **No automated tests for the pages.**
 
-**Time spent:** about 4 hours spent
+**Time spent:** about 4 hours 
 
