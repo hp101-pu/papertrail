@@ -19,7 +19,13 @@ export class OrdersService {
       .map((o) => this.toView(o, orders))
       .filter((o) => !query.stage || o.stage === query.stage)
       .filter((o) => !query.health || o.health === query.health)
-      .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.reference.localeCompare(b.reference));
+      // Soonest due first, with delivered orders at the bottom.
+      .sort(
+        (a, b) =>
+          Number(a.stage === 'DELIVERED') - Number(b.stage === 'DELIVERED') ||
+          a.dueOn.localeCompare(b.dueOn) ||
+          a.reference.localeCompare(b.reference),
+      );
   }
 
   async get(reference: string) {

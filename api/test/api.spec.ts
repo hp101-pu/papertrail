@@ -22,6 +22,7 @@ describe('API', () => {
     expect(refs(await http().get('/api/orders?health=LATE'))).toEqual(['PT-1009', 'PT-1001', 'PT-1010', 'PT-1012']);
     expect(refs(await http().get('/api/orders?health=AT_RISK'))).toEqual(['PT-1002', 'PT-1003', 'PT-1007', 'PT-1008']);
     expect(refs(await http().get('/api/orders?stage=ON_HOLD&health=LATE'))).toEqual(['PT-1009']);
+    expect(refs(await http().get('/api/orders')).at(-1)).toBe('PT-1005'); // delivered goes last
     await http().get('/api/orders?stage=NONSENSE').expect(400);
   });
 
